@@ -1,55 +1,106 @@
-# {{description}}
+# A highly configurable Markdown renderer for Laravel Go
 
-[![Latest version](https://img.shields.io/github/v/release/{{owner}}/{{repository}}?style=flat-square)](https://github.com/{{owner}}/{{repository}}/releases)
-[![Tests](https://img.shields.io/github/actions/workflow/status/{{owner}}/{{repository}}/ci.yml?branch=main&style=flat-square)](https://github.com/{{owner}}/{{repository}}/actions/workflows/ci.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/{{owner}}/{{repository}}.svg)](https://pkg.go.dev/github.com/{{owner}}/{{repository}})
+[![Latest version](https://img.shields.io/github/v/release/spatie/laravel-markdown-go?style=flat-square)](https://github.com/spatie/laravel-markdown-go/releases)
+[![Tests](https://img.shields.io/github/actions/workflow/status/spatie/laravel-markdown-go/ci.yml?branch=main&style=flat-square)](https://github.com/spatie/laravel-markdown-go/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/spatie/laravel-markdown-go.svg)](https://pkg.go.dev/github.com/spatie/laravel-markdown-go)
 
-{{description}}
+This package contains:
+
+- a template function and component that can render markdown
+- a highly configurable renderer that you can use to render markdown
+
+Let's start with the provided `markdown` template function:
+
+```html
+{{markdown .Body}}
+```
+
+With `# My title` as the body, this produces:
+
+```html
+<h1 id="my-title">My title</h1>
+```
+
+You can also programmatically render HTML:
+
+```go
+html, err := markdown.From(r).ToHTML(r, source)
+```
+
+Out of the box, the component and renderer can highlight code blocks with
+[Chroma](https://github.com/alecthomas/chroma), add anchor links to headings,
+and cache results using Laravel Go's native cache.
 
 ## Support us
 
-[<img src="https://spatie.be/github-ad-image/{{repository}}.jpg" alt="Support Spatie's open source work" width="419px" />](https://spatie.be/github-ad-click/{{repository}})
+[<img src="https://spatie.be/github-ad-image/laravel-markdown-go.jpg" alt="Support Spatie's open source work" width="419px" />](https://spatie.be/github-ad-click/laravel-markdown-go)
 
 We invest a lot of resources into creating [best in class open source packages](https://spatie.be/open-source). You can support us by [buying one of our paid products](https://spatie.be/open-source/support-us).
 
 We highly appreciate you sending us a postcard from your hometown, mentioning which of our package(s) you are using. You'll find our address on [our contact page](https://spatie.be/about-us). We publish all received postcards on [our virtual postcard wall](https://spatie.be/open-source/postcards).
 
+## Documentation
+
+You can find installation instructions and detailed usage at
+[the dedicated documentation site](https://spatie.be/docs/laravel-markdown-go/v1/introduction).
+The same documentation is in [`docs/`](docs/introduction.md).
+
 ## Installation
 
-Requires Go 1.27 or newer. After the first release:
+Requires Go 1.27 or newer and Laravel Go `go.laravel.com v0.1.0`:
 
 ```sh
-go get github.com/{{owner}}/{{repository}}@v0.1.0
+go get github.com/spatie/laravel-markdown-go@v0.1.0
 ```
-
-During development, use `go work init . ../{{repository}}` from a neighboring application instead of committing a local `replace` directive.
 
 Install the package explicitly in `bootstrap/app.go`:
 
 ```go
 import (
-    "github.com/{{owner}}/{{repository}}"
+    "github.com/spatie/laravel-markdown-go"
     laravel "go.laravel.com"
 )
 
 func Options() laravel.Options {
     return laravel.Options{
-        Packages: []laravel.Package{ {{package_name}}.New() },
+        Packages: []laravel.Package{ markdown.New() },
     }
 }
 ```
 
-This package requires Laravel Go `go.laravel.com v0.1.0`.
-
 ## Usage
 
 ```go
-message := {{package_name}}.From(r).Message
+html, err := markdown.From(r).ToHTML(r, "# My title")
 ```
 
-`r` is the handler's `*web.Request`. From a job or listener, pass its `context.Context` instead. The service defaults to `Hello from Spatie!`. Set `{{env_prefix}}_MESSAGE` or pass a callback to `New(func(cfg *{{package_name}}.Config) { cfg.Message = "Custom message" })`. Explicit callbacks run after environment defaults. Set `cfg.Service` to supply a service instance instead of creating one from `cfg.Message`.
+`r` is the handler's `*web.Request`. From a job or listener, pass its context instead.
+Handle `err` before using the HTML. For a renderer without an application or cache:
 
-See the [documentation](https://spatie.be/docs/{{repository}}/v1/introduction).
+```go
+renderer, err := markdown.NewRenderer(func(o *markdown.Options) {
+    o.RenderAnchorsAsLinks = true
+})
+if err != nil {
+    return err
+}
+html, err := renderer.ToHTML(ctx, source)
+```
+
+Configuration callbacks passed to `New` run after environment defaults. Use
+`Config.RendererFactory` to replace the renderer, `Options.Configure` for Goldmark
+extensions and custom block or inline parsing, and `Service.With` for component overrides.
+
+Unlike the PHP package, this port uses native Go highlighting with Chroma styles,
+not Shiki or Node. It uses Go templates instead of Blade. Raw HTML and unsafe links
+are omitted by default. Only enable `UnsafeHTML` for trusted authors.
+Caching defaults to one hour because Laravel Go requires a finite lifetime.
+
+## Related packages
+
+For CommonMark without Laravel integration, see [Goldmark](https://github.com/yuin/goldmark).
+For code highlighting without Markdown support, see [Chroma](https://github.com/alecthomas/chroma).
+The original PHP package is [spatie/laravel-markdown](https://github.com/spatie/laravel-markdown).
 
 ## Testing
 
@@ -72,7 +123,7 @@ Please review [our security policy](SECURITY.md) on how to report security vulne
 ## Credits
 
 - [Freek Van der Herten](https://github.com/freekmurze)
-- [All Contributors](https://github.com/{{owner}}/{{repository}}/graphs/contributors)
+- [All Contributors](https://github.com/spatie/laravel-markdown-go/graphs/contributors)
 
 ## License
 

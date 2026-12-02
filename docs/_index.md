@@ -1,6 +1,6 @@
 ---
 title: v1
-slogan: {{description_quoted}}
-githubUrl: https://github.com/{{owner}}/{{repository}}
+slogan: "A highly configurable Markdown renderer for Laravel Go"
+githubUrl: https://github.com/spatie/laravel-markdown-go
 branch: main
 ---
