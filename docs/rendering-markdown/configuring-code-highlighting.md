@@ -47,6 +47,8 @@ The output uses the light palette until your site's CSS selects the dark values:
 ```css
 .dark .chroma, .dark .chroma span {
     color: var(--markdown-color-dark) !important;
+}
+.dark .chroma {
     background-color: var(--markdown-background-color-dark) !important;
 }
 ```
