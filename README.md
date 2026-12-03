@@ -24,7 +24,9 @@ With `# My title` as the body, this produces:
 You can also programmatically render HTML:
 
 ```go
-html, err := markdown.From(r).ToHTML(r, source)
+func render(ctx context.Context, source string) (string, error) {
+	return markdown.From(ctx).ToHTML(ctx, source)
+}
 ```
 
 Out of the box, the component and renderer can highlight code blocks with
@@ -71,20 +73,24 @@ func Options() laravel.Options {
 ## Usage
 
 ```go
-html, err := markdown.From(r).ToHTML(r, "# My title")
+func renderTitle(ctx context.Context) (string, error) {
+	return markdown.From(ctx).ToHTML(ctx, "# My title")
+}
 ```
 
-`r` is the handler's `*web.Request`. From a job or listener, pass its context instead.
-Handle `err` before using the HTML. For a renderer without an application or cache:
+Pass a Laravel request, job or listener context as `ctx`. Import `context` and
+`github.com/spatie/laravel-markdown-go`. For a renderer without an application or cache:
 
 ```go
-renderer, err := markdown.NewRenderer(func(o *markdown.Options) {
-    o.RenderAnchorsAsLinks = true
-})
-if err != nil {
-    return err
+func renderStandalone(ctx context.Context, source string) (string, error) {
+	renderer, err := markdown.NewRenderer(func(o *markdown.Options) {
+		o.RenderAnchorsAsLinks = true
+	})
+	if err != nil {
+		return "", err
+	}
+	return renderer.ToHTML(ctx, source)
 }
-html, err := renderer.ToHTML(ctx, source)
 ```
 
 Configuration callbacks passed to `New` run after environment defaults. Use

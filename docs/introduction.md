@@ -25,7 +25,9 @@ You can also programmatically render HTML. By resolving the service from the
 request, all options of the package configuration will be used:
 
 ```go
-html, err := markdown.From(r).ToHTML(r, source)
+func render(ctx context.Context, source string) (string, error) {
+	return markdown.From(ctx).ToHTML(ctx, source)
+}
 ```
 
 Out of the box, the component and renderer can:

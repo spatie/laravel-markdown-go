@@ -7,23 +7,24 @@ You can render any markdown by resolving the service from the context and callin
 `ToHTML`. All options of the package configuration will be used:
 
 ```go
-html, err := markdown.From(r).ToHTML(r, source)
-if err != nil {
-    return web.Fail(err)
+func render(ctx context.Context, source string) (string, error) {
+	return markdown.From(ctx).ToHTML(ctx, source)
 }
 ```
 
-In a handler, `r` is `*web.Request`. In a job, listener or command, pass its `ctx`
-instead. Use the returned HTML only after checking the error.
+Import `context` and `github.com/spatie/laravel-markdown-go`. Pass a Laravel
+request, job, listener or command context as `ctx`.
 
 For a renderer without application integration or caching:
 
 ```go
-renderer, err := markdown.NewRenderer()
-if err != nil {
-    return err
+func renderStandalone(ctx context.Context, source string) (string, error) {
+	renderer, err := markdown.NewRenderer()
+	if err != nil {
+		return "", err
+	}
+	return renderer.ToHTML(ctx, source)
 }
-html, err := renderer.ToHTML(ctx, source)
 ```
 
 ## Front matter
@@ -32,19 +33,18 @@ Enable `Options.FrontMatter` to parse an opening YAML header. `ConvertToHTML`
 returns both the HTML and metadata, bypassing the HTML cache:
 
 ```go
-renderer, err := markdown.NewRenderer(func(o *markdown.Options) {
-    o.FrontMatter = true
-})
-if err != nil {
-    return err
+func renderWithMetadata(ctx context.Context) (markdown.Content, error) {
+	renderer, err := markdown.NewRenderer(func(o *markdown.Options) {
+		o.FrontMatter = true
+	})
+	if err != nil {
+		return markdown.Content{}, err
+	}
+	return renderer.ConvertToHTML(ctx, "---\ntitle: My title\n---\n# My title")
 }
-content, err := renderer.ConvertToHTML(ctx, "---\ntitle: My title\n---\n# My title")
-if err != nil {
-    return err
-}
-title := content.FrontMatter["title"]
-html := content.HTML
 ```
+
+Read `content.FrontMatter["title"]` and `content.HTML` from the returned value after checking the error.
 
 Headers support YAML mappings, nested values and CRLF line endings. Invalid YAML
 returns an error. An unclosed header remains ordinary Markdown. Metadata is data,
