@@ -63,6 +63,11 @@ func TestEnvironmentOverridesAndIsolatedRegistration(t *testing.T) {
 	second.Get("/markdown").AssertOK().AssertSee(`id="title"`)
 	override := newApp(t, markdown.New(func(cfg *markdown.Config) { cfg.Options.RenderAnchors = true }), laraveltest.Env(map[string]string{"MARKDOWN_ANCHORS": "false"}))
 	override.Get("/markdown").AssertOK().AssertSee(`id="title"`)
+
+	for _, seconds := range []string{"0", "9223372036"} {
+		client := newApp(t, markdown.New(), laraveltest.Env(map[string]string{"MARKDOWN_CACHE_SECONDS": seconds}))
+		client.Get("/markdown").AssertOK().AssertSee(`id="title"`)
+	}
 }
 
 type replacement struct {
@@ -216,11 +221,15 @@ func TestCacheFailuresPropagate(t *testing.T) {
 }
 
 func TestInvalidConfigurationStopsStartup(t *testing.T) {
-	for key, value := range map[string]string{
-		"MARKDOWN_ANCHORS":       "perhaps",
-		"MARKDOWN_CACHE_SECONDS": "not a number",
-		"MARKDOWN_THEME":         "missing-theme",
+	for _, setting := range [][2]string{
+		{"MARKDOWN_ANCHORS", "perhaps"},
+		{"MARKDOWN_CACHE_SECONDS", "not a number"},
+		{"MARKDOWN_CACHE_SECONDS", "-1"},
+		{"MARKDOWN_CACHE_SECONDS", "9223372037"},
+		{"MARKDOWN_CACHE_SECONDS", "18446744074"},
+		{"MARKDOWN_THEME", "missing-theme"},
 	} {
+		key, value := setting[0], setting[1]
 		app, err := laravel.New(laravel.Options{
 			Env:      config.NewEnv(map[string]string{"APP_ENV": "testing", key: value}),
 			Packages: []laravel.Package{markdown.New()},

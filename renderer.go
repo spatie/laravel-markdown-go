@@ -228,7 +228,7 @@ func (r *nodeRenderer) code(w util.BufWriter, source []byte, n ast.Node, enterin
 	}
 	info := ""
 	if block.Info != nil {
-		info = string(block.Info.Text(source))
+		info = string(block.Info.Value(source))
 	}
 	output, err := renderCode(code.String(), info, r.options)
 	if err != nil {

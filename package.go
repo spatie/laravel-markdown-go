@@ -46,7 +46,11 @@ func (p *Package) Register(app *laravel.Registrar) error {
 	opts.FrontMatter = env.Bool("MARKDOWN_FRONT_MATTER", false)
 	theme := env.String("MARKDOWN_THEME", "github")
 	opts.Theme = styles.Registry[theme]
-	cfg := Config{Options: opts, CacheEnabled: env.Bool("MARKDOWN_CACHE_ENABLED", true), CacheStore: env.String("MARKDOWN_CACHE_STORE", ""), CacheDuration: time.Duration(env.Int("MARKDOWN_CACHE_SECONDS", 3600)) * time.Second}
+	seconds := env.Int("MARKDOWN_CACHE_SECONDS", 3600)
+	if seconds < 0 || int64(seconds) > (1<<63-1)/int64(time.Second) {
+		return fmt.Errorf("markdown: MARKDOWN_CACHE_SECONDS is outside the supported duration range")
+	}
+	cfg := Config{Options: opts, CacheEnabled: env.Bool("MARKDOWN_CACHE_ENABLED", true), CacheStore: env.String("MARKDOWN_CACHE_STORE", ""), CacheDuration: time.Duration(seconds) * time.Second}
 	for _, change := range p.configure {
 		change(&cfg)
 	}

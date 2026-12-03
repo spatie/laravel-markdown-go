@@ -50,7 +50,7 @@ The same documentation is in [`docs/`](docs/introduction.md).
 Requires Go 1.27 or newer and Laravel Go `go.laravel.com v0.1.0`:
 
 ```sh
-go get github.com/spatie/laravel-markdown-go@v0.1.0
+go get github.com/spatie/laravel-markdown-go@v0.1.1
 ```
 
 Install the package explicitly in `bootstrap/app.go`:
@@ -105,6 +105,8 @@ The original PHP package is [spatie/laravel-markdown](https://github.com/spatie/
 ## Testing
 
 ```sh
+go vet ./...
+go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
 go test -race ./...
 ```
 

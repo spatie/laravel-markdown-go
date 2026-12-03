@@ -2,6 +2,12 @@
 
 All notable changes will be documented here.
 
+## v0.1.1
+
+- Reject cache seconds that overflow Go's duration range during registration.
+- Use Goldmark's current text API for code annotations.
+- Document staticcheck and the supported cache duration range.
+
 ## v0.1.0
 
 - Port Markdown rendering, anchors, syntax highlighting, dual and custom themes, line annotations and YAML front matter.

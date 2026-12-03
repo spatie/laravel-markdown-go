@@ -6,7 +6,7 @@ weight: 4
 You can install the package with Go modules:
 
 ```sh
-go get github.com/spatie/laravel-markdown-go@v0.1.0
+go get github.com/spatie/laravel-markdown-go@v0.1.1
 ```
 
 Add the package explicitly in `bootstrap/app.go`. Installing the module alone
@@ -65,5 +65,6 @@ These environment settings are read before your configuration callback:
 | `MARKDOWN_CACHE_STORE` | empty, the application's default |
 | `MARKDOWN_CACHE_SECONDS` | `3600` |
 
-Invalid booleans and integers stop startup. Unknown themes and negative cache
-durations are errors. Configuration belongs to each application, not global state.
+Invalid booleans and integers stop startup. Unknown themes, negative cache
+durations and cache seconds that overflow `time.Duration` are errors.
+Configuration belongs to each application, not global state.
