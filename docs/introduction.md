@@ -36,22 +36,13 @@ Out of the box, the component and renderer can:
 - add anchor links to headings
 - cache results to increase performance
 
-Start with [installation & setup](installation-setup.md), then read
-[usage in templates](usage-in-blade/general-usage.md) or
-[rendering markdown](rendering-markdown/general-usage.md).
+You can also render markdown without a Laravel application:
 
-## Differences from PHP
+```go
+func renderStandalone(ctx context.Context, source string) (string, error) {
+	return markdown.ToHTML(ctx, source)
+}
+```
 
-The docs keep the PHP package's page hierarchy. The `usage-in-blade` paths now
-describe Go templates, since Laravel Go does not run Blade. Goldmark replaces
-league/commonmark, so parser options and extension types use Goldmark's API.
-Chroma uses its own theme names and XML styles rather than VSCode themes.
-
-Raw HTML and unsafe URLs are omitted by default. `UnsafeHTML` opts into trusted
-editorial HTML. Extensions and replacement renderers are trusted application code
-and must escape their own output. Markdown is never executed as a template program.
-
-Heading IDs are unique within each document. Permalinks sit inside headings rather
-than wrapping a heading, which avoids nesting links around headings containing links.
-Caching defaults to one hour rather than forever, since Laravel Go requires a
-finite lifetime. See [caching results](advanced-usage/caching-results.md).
+Laravel Go uses Go templates rather than Blade. The renderer uses Goldmark and
+Chroma rather than league/commonmark and Shiki.

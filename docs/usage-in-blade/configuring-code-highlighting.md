@@ -10,13 +10,16 @@ If you want to change the theme for a particular component, create a service cop
 in the handler and pass it as `Renderer`:
 
 ```go
-renderer, err := markdown.From(r).With(func(o *markdown.Options) {
-    o.Theme = styles.Get("github-dark")
-})
+func darkRenderer(ctx context.Context) (*markdown.Service, error) {
+	return markdown.From(ctx).With(func(o *markdown.Options) {
+		o.Theme = styles.Get("github-dark")
+	})
+}
 ```
 
-Import `github.com/alecthomas/chroma/v2/styles` and check `err` before using the
-copy. See [general usage](general-usage.md) for passing it to a component.
+Import `context`, `github.com/spatie/laravel-markdown-go` and
+`github.com/alecthomas/chroma/v2/styles`. See [general usage](general-usage.md)
+for passing the renderer to a component.
 
 ## Disabling code highlighting
 

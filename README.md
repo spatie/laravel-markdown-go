@@ -59,14 +59,14 @@ Install the package explicitly in `bootstrap/app.go`:
 
 ```go
 import (
-    "github.com/spatie/laravel-markdown-go"
-    laravel "go.laravel.com"
+	"github.com/spatie/laravel-markdown-go"
+	laravel "go.laravel.com"
 )
 
 func Options() laravel.Options {
-    return laravel.Options{
-        Packages: []laravel.Package{ markdown.New() },
-    }
+	return laravel.Options{
+		Packages: []laravel.Package{markdown.New()},
+	}
 }
 ```
 
@@ -89,11 +89,10 @@ func renderStandalone(ctx context.Context, source string) (string, error) {
 }
 ```
 
-`ToHTML` accepts the same option callbacks as `NewRenderer`. Keep `NewRenderer` for reusable renderers or `ConvertToHTML` when you need front matter. The shortcut does not resolve Laravel services or use the application cache.
+Use `NewRenderer` to reuse a renderer, or `ConvertToHTML` when you need front matter. The shortcut does not use the application cache.
 
-Configuration callbacks passed to `New` run after environment defaults. Use
-`Config.RendererFactory` to replace the renderer, `Options.Configure` for Goldmark
-extensions and custom block or inline parsing, and `Service.With` for component overrides.
+You can customize rendering in the package configuration. See
+[customizing the rendering process](docs/advanced-usage/customizing-the-rendering-process.md).
 
 Unlike the PHP package, this port uses native Go highlighting with Chroma styles,
 not Shiki or Node. It uses Go templates instead of Blade. Raw HTML and unsafe links

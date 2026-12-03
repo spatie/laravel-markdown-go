@@ -39,16 +39,18 @@ Create a copy in your handler and pass it as `Renderer`. The copy keeps the
 configured renderer factory and cache policy, without changing other components:
 
 ```go
-renderer, err := markdown.From(r).With(func(o *markdown.Options) {
-    o.RenderAnchors = false
-})
-if err != nil {
-    return web.Fail(err)
+func showArticle(r *web.Request, source string) *web.Response {
+	renderer, err := markdown.From(r).With(func(o *markdown.Options) {
+		o.RenderAnchors = false
+	})
+	if err != nil {
+		return web.Fail(err)
+	}
+	return web.View("articles.show", map[string]any{
+		"Body":     source,
+		"Renderer": renderer,
+	})
 }
-return web.View("articles.show", map[string]any{
-    "Body": source,
-    "Renderer": renderer,
-})
 ```
 
 ```html

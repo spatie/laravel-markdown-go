@@ -23,7 +23,8 @@ func renderStandalone(ctx context.Context, source string) (string, error) {
 }
 ```
 
-`markdown.ToHTML` accepts the same `func(*markdown.Options)` callbacks as `NewRenderer`, including custom Goldmark extensions, themes and renderers. Use `NewRenderer` to reuse a configuration. The standalone shortcut does not resolve a Laravel service or use the application cache.
+Pass a `func(*markdown.Options)` callback to customize the standalone renderer.
+Use `NewRenderer` when you want to reuse a configuration.
 
 ## Front matter
 
@@ -44,6 +45,4 @@ func renderWithMetadata(ctx context.Context) (markdown.Content, error) {
 
 Read `content.FrontMatter["title"]` and `content.HTML` from the returned value after checking the error.
 
-Headers support YAML mappings, nested values and CRLF line endings. Invalid YAML
-returns an error. An unclosed header remains ordinary Markdown. Metadata is data,
-not an instruction to execute a template or load a file.
+Invalid YAML returns an error. An unclosed header remains ordinary markdown.

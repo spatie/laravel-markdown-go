@@ -9,21 +9,20 @@ You can install the package with Go modules:
 go get github.com/spatie/laravel-markdown-go@v0.1.2
 ```
 
-Add the package explicitly in `bootstrap/app.go`. Installing the module alone
-does not activate it:
+Add the package in `bootstrap/app.go`:
 
 ```go
 package bootstrap
 
 import (
-    markdown "github.com/spatie/laravel-markdown-go"
-    laravel "go.laravel.com"
+	markdown "github.com/spatie/laravel-markdown-go"
+	laravel "go.laravel.com"
 )
 
 func Options() laravel.Options {
-    return laravel.Options{
-        Packages: []laravel.Package{markdown.New()},
-    }
+	return laravel.Options{
+		Packages: []laravel.Package{markdown.New()},
+	}
 }
 ```
 
@@ -34,15 +33,15 @@ There is no config file to publish. Pass a callback to change the defaults:
 
 ```go
 markdown.New(func(cfg *markdown.Config) {
-    cfg.Options.HighlightCode = true
-    cfg.Options.RenderAnchors = true
-    cfg.Options.RenderAnchorsAsLinks = false
-    cfg.Options.CodeAnnotations = true
-    cfg.Options.FrontMatter = false
-    cfg.Options.UnsafeHTML = false
-    cfg.CacheEnabled = true
-    cfg.CacheStore = ""
-    cfg.CacheDuration = time.Hour
+	cfg.Options.HighlightCode = true
+	cfg.Options.RenderAnchors = true
+	cfg.Options.RenderAnchorsAsLinks = false
+	cfg.Options.CodeAnnotations = true
+	cfg.Options.FrontMatter = false
+	cfg.Options.UnsafeHTML = false
+	cfg.CacheEnabled = true
+	cfg.CacheStore = ""
+	cfg.CacheDuration = time.Hour
 })
 ```
 
@@ -65,6 +64,5 @@ These environment settings are read before your configuration callback:
 | `MARKDOWN_CACHE_STORE` | empty, the application's default |
 | `MARKDOWN_CACHE_SECONDS` | `3600` |
 
-Invalid booleans and integers stop startup. Unknown themes, negative cache
-durations and cache seconds that overflow `time.Duration` are errors.
-Configuration belongs to each application, not global state.
+Use a Chroma theme name for `MARKDOWN_THEME` and a nonnegative number of seconds
+for `MARKDOWN_CACHE_SECONDS`.

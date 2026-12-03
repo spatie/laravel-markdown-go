@@ -18,22 +18,17 @@ for available names:
 import "github.com/alecthomas/chroma/v2/styles"
 
 func renderDark(ctx context.Context, source string) (string, error) {
-    return markdown.ToHTML(ctx, source, func(o *markdown.Options) {
-        o.Theme = styles.Get("github-dark")
-    })
+	return markdown.ToHTML(ctx, source, func(o *markdown.Options) {
+		o.Theme = styles.Get("github-dark")
+	})
 }
 ```
 
 Also import `context` and `github.com/spatie/laravel-markdown-go`.
 
-Chroma's `styles.Get` falls back for unknown names. Use `styles.Registry[name]`
-when you want to reject an unknown name, as the package does for `MARKDOWN_THEME`.
-
 For a custom theme, load a Chroma XML style with `chroma.NewXMLStyle(reader)` or
 build a `*chroma.Style` with `chroma.NewStyle`. Pass the resulting style as `Theme`.
-This replaces PHP's path to a VSCode theme. Theme contents are included in cache
-identity, so replacing a theme does not reuse stale output. Do not mutate styles
-after constructing a renderer.
+This replaces PHP's path to a VSCode theme.
 
 ## Light and dark themes
 
@@ -41,10 +36,10 @@ Set both palettes to emit CSS variables for each token:
 
 ```go
 func renderDualTheme(ctx context.Context, source string) (string, error) {
-    return markdown.ToHTML(ctx, source, func(o *markdown.Options) {
-        o.Theme = styles.Get("github")
-        o.DarkTheme = styles.Get("github-dark")
-    })
+	return markdown.ToHTML(ctx, source, func(o *markdown.Options) {
+		o.Theme = styles.Get("github")
+		o.DarkTheme = styles.Get("github-dark")
+	})
 }
 ```
 
@@ -69,9 +64,9 @@ For an individual renderer:
 
 ```go
 func renderWithoutHighlighting(ctx context.Context, source string) (string, error) {
-    return markdown.ToHTML(ctx, source, func(o *markdown.Options) {
-        o.HighlightCode = false
-    })
+	return markdown.ToHTML(ctx, source, func(o *markdown.Options) {
+		o.HighlightCode = false
+	})
 }
 ```
 

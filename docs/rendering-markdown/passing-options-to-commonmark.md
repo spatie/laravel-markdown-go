@@ -8,31 +8,27 @@ PHP's `commonmark_options` arrays are replaced by typed Goldmark configuration:
 
 ```go
 import (
-    "github.com/yuin/goldmark"
-    "github.com/yuin/goldmark/extension"
-    "github.com/yuin/goldmark/renderer/html"
+	"github.com/yuin/goldmark"
+	"github.com/yuin/goldmark/extension"
+	"github.com/yuin/goldmark/renderer/html"
 )
 
 func renderGFM(ctx context.Context, source string) (string, error) {
-    return markdown.ToHTML(ctx, source, func(o *markdown.Options) {
-        o.ExtensionKey = "gfm-hard-wraps-v1"
-        o.Configure = func(md goldmark.Markdown) {
-            extension.GFM.Extend(md)
-            md.Renderer().AddOptions(html.WithHardWraps())
-        }
-    })
+	return markdown.ToHTML(ctx, source, func(o *markdown.Options) {
+		o.ExtensionKey = "gfm-hard-wraps-v1"
+		o.Configure = func(md goldmark.Markdown) {
+			extension.GFM.Extend(md)
+			md.Renderer().AddOptions(html.WithHardWraps())
+		}
+	})
 }
 ```
 
 Also import `context` and `github.com/spatie/laravel-markdown-go`.
 
-`Configure` runs on a fresh parser and renderer for each document. It can install
-extensions, parser options, inline parsers, AST transformers and block or inline
-node renderers. Goldmark uses lower numeric priorities first. The built-in
-heading and fenced-code renderer has priority 500, so use a lower value to
-replace it. Default Goldmark HTML renderers have priority 1000.
+You can use `Configure` to add Goldmark extensions, parser options and custom
+renderers. An `ExtensionKey` is required so cached results stay separate when
+your configuration changes. Change the key when you change your extension code.
 
-Provide an `ExtensionKey` that includes every output-affecting setting and version
-of your extension code. It is required when `Configure` is set, so shared caches
-cannot accidentally mix different configurations. Extensions are trusted code
-and must escape any generated HTML. Keep callbacks safe for concurrent use.
+Raw HTML is omitted by default. Set `UnsafeHTML` to `true` only for trusted content.
+Custom extensions must escape the HTML they generate.
