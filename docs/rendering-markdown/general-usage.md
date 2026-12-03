@@ -19,13 +19,11 @@ For a renderer without application integration or caching:
 
 ```go
 func renderStandalone(ctx context.Context, source string) (string, error) {
-	renderer, err := markdown.NewRenderer()
-	if err != nil {
-		return "", err
-	}
-	return renderer.ToHTML(ctx, source)
+	return markdown.ToHTML(ctx, source)
 }
 ```
+
+`markdown.ToHTML` accepts the same `func(*markdown.Options)` callbacks as `NewRenderer`, including custom Goldmark extensions, themes and renderers. Use `NewRenderer` to reuse a configuration. The standalone shortcut does not resolve a Laravel service or use the application cache.
 
 ## Front matter
 

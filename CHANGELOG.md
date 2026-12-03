@@ -2,6 +2,12 @@
 
 All notable changes will be documented here.
 
+## v0.1.2
+
+- Add standalone `ToHTML(ctx, source, changes...)` with all renderer option callbacks.
+- Keep reusable renderers, front matter access and Laravel service caching unchanged.
+- Simplify standalone rendering examples.
+
 ## v0.1.1
 
 - Reject cache seconds that overflow Go's duration range during registration.

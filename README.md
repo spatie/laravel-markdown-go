@@ -52,7 +52,7 @@ The same documentation is in [`docs/`](docs/introduction.md).
 Requires Go 1.27 or newer and Laravel Go `go.laravel.com v0.1.0`:
 
 ```sh
-go get github.com/spatie/laravel-markdown-go@v0.1.1
+go get github.com/spatie/laravel-markdown-go@v0.1.2
 ```
 
 Install the package explicitly in `bootstrap/app.go`:
@@ -83,15 +83,13 @@ Pass a Laravel request, job or listener context as `ctx`. Import `context` and
 
 ```go
 func renderStandalone(ctx context.Context, source string) (string, error) {
-	renderer, err := markdown.NewRenderer(func(o *markdown.Options) {
+	return markdown.ToHTML(ctx, source, func(o *markdown.Options) {
 		o.RenderAnchorsAsLinks = true
 	})
-	if err != nil {
-		return "", err
-	}
-	return renderer.ToHTML(ctx, source)
 }
 ```
+
+`ToHTML` accepts the same option callbacks as `NewRenderer`. Keep `NewRenderer` for reusable renderers or `ConvertToHTML` when you need front matter. The shortcut does not resolve Laravel services or use the application cache.
 
 Configuration callbacks passed to `New` run after environment defaults. Use
 `Config.RendererFactory` to replace the renderer, `Options.Configure` for Goldmark

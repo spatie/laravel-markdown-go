@@ -6,7 +6,7 @@ weight: 4
 You can install the package with Go modules:
 
 ```sh
-go get github.com/spatie/laravel-markdown-go@v0.1.1
+go get github.com/spatie/laravel-markdown-go@v0.1.2
 ```
 
 Add the package explicitly in `bootstrap/app.go`. Installing the module alone

@@ -83,6 +83,16 @@ func NewRenderer(changes ...func(*Options)) (*MarkdownRenderer, error) {
 	return &MarkdownRenderer{options: opts, key: fmt.Sprintf("markdown:v0.1.0:%x", sha256.Sum256(identity))}, nil
 }
 
+// ToHTML configures a standalone renderer and renders without caching.
+// Use NewRenderer to reuse a renderer or retain front matter with ConvertToHTML.
+func ToHTML(ctx context.Context, source string, changes ...func(*Options)) (string, error) {
+	renderer, err := NewRenderer(changes...)
+	if err != nil {
+		return "", err
+	}
+	return renderer.ToHTML(ctx, source)
+}
+
 func styleEntries(style *chroma.Style) map[string]string {
 	if style == nil {
 		return nil

@@ -13,14 +13,18 @@ import (
     "github.com/yuin/goldmark/renderer/html"
 )
 
-renderer, err := markdown.NewRenderer(func(o *markdown.Options) {
-    o.ExtensionKey = "gfm-hard-wraps-v1"
-    o.Configure = func(md goldmark.Markdown) {
-        extension.GFM.Extend(md)
-        md.Renderer().AddOptions(html.WithHardWraps())
-    }
-})
+func renderGFM(ctx context.Context, source string) (string, error) {
+    return markdown.ToHTML(ctx, source, func(o *markdown.Options) {
+        o.ExtensionKey = "gfm-hard-wraps-v1"
+        o.Configure = func(md goldmark.Markdown) {
+            extension.GFM.Extend(md)
+            md.Renderer().AddOptions(html.WithHardWraps())
+        }
+    })
+}
 ```
+
+Also import `context` and `github.com/spatie/laravel-markdown-go`.
 
 `Configure` runs on a fresh parser and renderer for each document. It can install
 extensions, parser options, inline parsers, AST transformers and block or inline

@@ -20,6 +20,33 @@ import (
 	"github.com/yuin/goldmark/util"
 )
 
+func TestToHTML(t *testing.T) {
+	html, err := markdown.ToHTML(t.Context(), "# Title")
+	if err != nil || html != "<h1 id=\"title\">Title</h1>\n" {
+		t.Fatalf("default HTML = %q, %v", html, err)
+	}
+	html, err = markdown.ToHTML(t.Context(), "# Title\n\n~~removed~~", func(o *markdown.Options) {
+		o.RenderAnchors = false
+	}, func(o *markdown.Options) {
+		o.ExtensionKey = "gfm-v1"
+		o.Configure = extension.GFM.Extend
+	})
+	if err != nil || html != "<h1>Title</h1>\n<p><del>removed</del></p>\n" {
+		t.Fatalf("custom HTML = %q, %v", html, err)
+	}
+	if _, err := markdown.ToHTML(t.Context(), "# Title", func(o *markdown.Options) { o.Theme = nil }); err == nil {
+		t.Fatal("invalid options accepted")
+	}
+	if _, err := markdown.ToHTML(t.Context(), "---\ntitle: [\n---\n# Title", func(o *markdown.Options) { o.FrontMatter = true }); err == nil {
+		t.Fatal("invalid front matter accepted")
+	}
+	ctx, cancel := context.WithCancel(t.Context())
+	cancel()
+	if _, err := markdown.ToHTML(ctx, "# Title"); !errors.Is(err, context.Canceled) {
+		t.Fatalf("cancellation = %v", err)
+	}
+}
+
 func newRenderer(t testing.TB, configure ...func(*markdown.Options)) *markdown.MarkdownRenderer {
 	t.Helper()
 	r, err := markdown.NewRenderer(configure...)

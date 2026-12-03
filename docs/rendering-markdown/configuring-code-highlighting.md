@@ -17,10 +17,14 @@ for available names:
 ```go
 import "github.com/alecthomas/chroma/v2/styles"
 
-renderer, err := markdown.NewRenderer(func(o *markdown.Options) {
-    o.Theme = styles.Get("github-dark")
-})
+func renderDark(ctx context.Context, source string) (string, error) {
+    return markdown.ToHTML(ctx, source, func(o *markdown.Options) {
+        o.Theme = styles.Get("github-dark")
+    })
+}
 ```
+
+Also import `context` and `github.com/spatie/laravel-markdown-go`.
 
 Chroma's `styles.Get` falls back for unknown names. Use `styles.Registry[name]`
 when you want to reject an unknown name, as the package does for `MARKDOWN_THEME`.
@@ -36,10 +40,12 @@ after constructing a renderer.
 Set both palettes to emit CSS variables for each token:
 
 ```go
-renderer, err := markdown.NewRenderer(func(o *markdown.Options) {
-    o.Theme = styles.Get("github")
-    o.DarkTheme = styles.Get("github-dark")
-})
+func renderDualTheme(ctx context.Context, source string) (string, error) {
+    return markdown.ToHTML(ctx, source, func(o *markdown.Options) {
+        o.Theme = styles.Get("github")
+        o.DarkTheme = styles.Get("github-dark")
+    })
+}
 ```
 
 The output uses the light palette until your site's CSS selects the dark values:
@@ -62,9 +68,11 @@ Code highlighting can be disabled globally by setting
 For an individual renderer:
 
 ```go
-renderer, err := markdown.NewRenderer(func(o *markdown.Options) {
-    o.HighlightCode = false
-})
+func renderWithoutHighlighting(ctx context.Context, source string) (string, error) {
+    return markdown.ToHTML(ctx, source, func(o *markdown.Options) {
+        o.HighlightCode = false
+    })
+}
 ```
 
 Disabled highlighting preserves literal code, including `+ ` and `- ` markers,
