@@ -2,6 +2,10 @@
 
 All notable changes will be documented here.
 
+## v0.1.3
+
+- Require Laravel Go v0.2.0 and use its lazy named-cache selector.
+
 ## v0.1.2
 
 - Add standalone `ToHTML(ctx, source, changes...)` with all renderer option callbacks.

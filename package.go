@@ -140,7 +140,7 @@ func (s *Service) ToHTML(ctx context.Context, source string) (string, error) {
 		return render(ctx)
 	}
 	if s.config.CacheStore != "" {
-		return cache.Named(ctx, s.config.CacheStore).Remember(ctx, s.CacheKey(source), s.config.CacheDuration, render)
+		return cache.Use(s.config.CacheStore).Remember(ctx, s.CacheKey(source), s.config.CacheDuration, render)
 	}
 	return cache.Remember(ctx, s.CacheKey(source), s.config.CacheDuration, render)
 }
