@@ -6,7 +6,7 @@ require (
 	github.com/alecthomas/chroma/v2 v2.27.0
 	github.com/gosimple/slug v1.15.0
 	github.com/yuin/goldmark v1.8.8
-	go.laravel.com v0.4.0
+	go.laravel.com v0.5.0
 	gopkg.in/yaml.v3 v3.0.1
 )
 
